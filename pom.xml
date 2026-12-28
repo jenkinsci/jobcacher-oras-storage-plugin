@@ -88,9 +88,10 @@
       <classifier>tests</classifier>
       <scope>test</scope>
       <exclusions>
+        <!-- Only the test classes are needed, libraries are provided by oras-java-api -->
         <exclusion>
-          <groupId>org.bouncycastle</groupId>
-          <artifactId>bcprov-jdk18on</artifactId>
+          <groupId>*</groupId>
+          <artifactId>*</artifactId>
         </exclusion>
       </exclusions>
     </dependency>
@@ -129,6 +130,13 @@
       <artifactId>testcontainers</artifactId>
       <version>${testcontainer.version}</version>
       <scope>test</scope>
+      <exclusions>
+        <!-- Provided by jackson-annotations2-api -->
+        <exclusion>
+          <groupId>com.fasterxml.jackson.core</groupId>
+          <artifactId>jackson-annotations</artifactId>
+        </exclusion>
+      </exclusions>
     </dependency>
   </dependencies>
 
